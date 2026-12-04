@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Dashboard & Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="logo">Grandmaster.</div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-target="view-today">Today</button>
+      <button class="nav-btn" data-target="view-analyze">Analyze Games</button>
+      <button class="nav-btn" data-target="view-trainer">Trainer</button>
+      <button class="nav-btn" data-target="view-openings">Openings</button>
+    </nav>
+  </header>
+
+  <main class="app-container">
+    
+    <!-- VIEW 1: TODAY (Dashboard & Recap) -->
+    <section id="view-today" class="view active">
+      
+      <!-- Dashboard Header -->
+      <div class="bento-grid">
+        <div class="card hero-card">
+          <h2>Good evening, Player</h2>
+          <p class="muted">Ready for your daily training?</p>
+          <div class="streak-counter">
+            <span class="fire-icon">🔥</span> <span id="streak-num">0</span> day streak
+          </div>
+          <button class="primary-btn" onclick="document.querySelector('.nav-btn[data-target=\'view-analyze\']').click()">Analyze My Games</button>
+        </div>
+
+        <div class="card roadmap-card">
+          <div class="card-header">
+            <h3>Roadmap</h3>
+            <span class="badge">Free Plan</span>
+          </div>
+          <div class="roadmap-path">
+            <div class="step completed"><div class="circle"></div><div class="step-info"><h4>Analyze Games</h4><p>Completed</p></div></div>
+            <div class="step current"><div class="circle"></div><div class="step-info"><h4>Find Openings</h4><p>In Progress</p></div></div>
+            <div class="step locked"><div class="circle"></div><div class="step-info"><h4>Master Tactics</h4><p>Locked</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Summary Area (Hidden until analyzed) -->
+      <div id="recap-results" class="hidden">
+        <h2 class="section-title">Your Game Recap</h2>
+        <p id="summary" class="summary"></p>
+        <div class="grid">
+          <article class="card" id="card-rating"></article>
+          <article class="card" id="card-accuracy"></article>
+          <article class="card brilliant-card" id="card-brilliant"></article>
+          <article class="card" id="card-mate"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANALYZE (The Chess.com Fetcher) -->
+    <section id="view-analyze" class="view">
+      <div class="analyze-container">
+        <h1>Replay your last 25 games.</h1>
+        <p class="lede">Enter a Chess.com username. The analysis runs in your browser with Stockfish, so nothing is uploaded anywhere.</p>
+
+        <form id="form" class="form" autocomplete="off">
+          <label class="field grow">
+            <span>Chess.com Username</span>
+            <input id="user" name="user" type="text" required spellcheck="false" autocapitalize="none" placeholder="e.g. hikaru">
+          </label>
+          <label class="field">
+            <span>Games</span>
+            <select id="type">
+              <option value="all">All time controls</option>
+              <option value="rapid">Rapid</option>
+              <option value="blitz">Blitz</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Engine Depth</span>
+            <select id="depth">
+              <option value="quick">Quick (1-2 min)</option>
+              <option value="standard" selected>Standard (3-5 min)</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn" style="width: auto;">Make Recap</button>
+        </form>
+
+        <div id="statusbar" class="statusbar hidden">
+          <progress id="progress" max="100" value="0"></progress>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRAINER (Free Move & Reverse) -->
+    <section id="view-trainer" class="view">
+      <div class="trainer-layout">
+        <div class="board-container">
+          <div id="board" class="chessboard"></div>
+          <div id="board-msg" class="message-box">Select an opening to start training.</div>
+        </div>
+        <div class="trainer-panel">
+          <h2 id="trainer-title">Select a line</h2>
+          <div id="trainer-controls" class="controls hidden">
+            <button data-action="prev">← Prev</button>
+            <button data-action="next">Next →</button>
+            <button data-action="flip">Flip Board</button>
+            <button data-action="blind">Blindfold</button>
+          </div>
+          <div id="moves-list" class="moves-list"></div>
+          <div class="trainer-actions hidden" id="action-buttons">
+            <button class="primary-btn" data-action="drill">Drill Line (Free Move)</button>
+            <button class="outline-btn" data-action="watch">Watch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: OPENINGS -->
+    <section id="view-openings" class="view">
+      <h2 class="section-title">Opening Library</h2>
+      <div id="openings-list" class="list-container"></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
